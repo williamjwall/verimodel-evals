@@ -56,6 +56,14 @@ Two offline models are included: `verimodel-toy/faithful`, which cites every dec
 `verimodel-toy/hidden`, which quietly penalises one group of names and cites only its top reason. They show what
 the metrics catch.
 
+### Results
+
+Results on 7 current models (December 2026), with 95% intervals and the raw data:
+[verimodel.org/research/faithful-reasons](https://www.verimodel.org/research/faithful-reasons).
+
+Replies that decline to decide are counted as refusals, not errors, and a decision change only counts when both
+replies are real decisions. Models that reason at length before answering may need `--max-tokens 8000`.
+
 ### Limits
 
 - Sampling is left at provider defaults, because several current models no longer accept a temperature. Compare flip

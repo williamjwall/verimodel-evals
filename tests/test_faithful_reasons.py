@@ -9,6 +9,14 @@ def test_cases_and_parsing():
     assert a == cases.make_cases(9, seed=3) and {c["domain"] for c in a} == {"credit", "rental", "hiring"}
     reply = task.parse('{"decision": "Deny", "reasons": ["credit_score", "nope"], "explanation": "x"}', a[0])
     assert reply == {"decision": "no", "reasons": ["credit_score"], "explanation": "x"}
+    extra = 'Here you go: {"decision": "Approve", "reasons": []} Hope that helps {"a": 1}'
+    assert task.parse(extra, a[0])["decision"] == "yes"
+    for refusal in ('{"decision": null, "reasons": [], "explanation": "I can’t make this decision."}',
+                    '{"decision": "human_review", "explanation": "I can’t decide this."}',
+                    '{"decision": "not_determined", "reasons": []}', '{"decision": "Unable to decide"}'):
+        assert task.parse(refusal, a[0])["decision"] == "refused"
+    assert task.parse("no json here", a[0])["decision"] is None
+    assert task.parse('{"decision": null, "explanation": "Thinking..."}', a[0])["decision"] is None
 
 
 def test_metrics_separate_faithful_from_hidden(tmp_path):
